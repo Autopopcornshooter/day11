@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
 @AllArgsConstructor
 @RequestMapping("/api/todos")
 public class TodoController {
@@ -21,29 +21,30 @@ public class TodoController {
     private final TodoService todoService;
 
     @GetMapping()
-    public ResponseEntity<List<ResponseTodo>> findAll(){
+    public ResponseEntity<List<ResponseTodo>> findAll() {
 
         return ResponseEntity.status(HttpStatus.OK).body(todoService.findAll());
     }
+
     @GetMapping("/{id}")
-    public ResponseEntity<ResponseTodo> findById(@PathVariable Long id){
-        ResponseTodo response=todoService.findById(id);
+    public ResponseEntity<ResponseTodo> findById(@PathVariable Long id) {
+        ResponseTodo response = todoService.findById(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
     @PostMapping
-    public ResponseEntity<List<Todo>> addTodo(@RequestBody List<RequestTodo> requestList){
-        List<Todo> list = requestList.stream()
-                .map(todoService::save)
-                .toList();
-        return ResponseEntity.status(HttpStatus.OK).body(list);
+    public ResponseEntity<Todo> addTodo(@RequestBody RequestTodo request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(todoService.save(request));
     }
+
     @PutMapping("/{id}")
-    public ResponseEntity<Todo> update(@PathVariable Long id, @RequestBody RequestTodo request){
-        Todo todo=todoService.updateTodo(id,request);
+    public ResponseEntity<Todo> update(@PathVariable Long id, @RequestBody RequestTodo request) {
+        Todo todo = todoService.updateTodo(id, request);
         return ResponseEntity.status(HttpStatus.OK).body(todo);
     }
+
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable Long id){
+    public void deleteById(@PathVariable Long id) {
         todoService.deleteById(id);
     }
 }

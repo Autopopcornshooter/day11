@@ -35,11 +35,11 @@ public class TodoService {
 
     public ResponseTodo findById(Long id) {
         Todo todo = todoRepository.findById(id).orElseThrow(() -> new CustomException(ErrorCode.TODO_NOT_FOUND));
-        return new ResponseTodo(todo.getId(),todo.getTitle(),todo.isCompleted());
+        return new ResponseTodo(todo.getId(), todo.getTitle(), todo.isCompleted());
     }
 
     @Transactional
-    public Todo updateTodo(Long id, RequestTodo request){
+    public Todo updateTodo(Long id, RequestTodo request) {
         Todo todo = todoRepository.findById(id).orElseThrow(() -> new CustomException(ErrorCode.TODO_NOT_FOUND));
         todo.update(request.getTitle(), request.isCompleted());     //Transactional 어노테이션으로 인해 todoRepository에 자동 세이브?
         return todo;

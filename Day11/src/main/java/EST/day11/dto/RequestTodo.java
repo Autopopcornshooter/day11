@@ -8,6 +8,7 @@ import lombok.Setter;
 
 @Getter
 @NoArgsConstructor
+@AllArgsConstructor
 public class RequestTodo {
     //값 입력시 id는 자동으로 정해지기 때문에 명시하지 않는다
     private String title;
