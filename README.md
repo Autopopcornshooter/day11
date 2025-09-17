@@ -18,5 +18,15 @@ FindAll, FindByID (GET) 처리 시 사용되는 dto => 엔티티의 id를 포함
 
 
 ## Service
-value의 값 출력을 위한 Get은 ResponseTodo dto를 사용해 id를 제외한 객체를 반환 해 주고, 
+value의 값 출력을 위한 Get은 ResponseTodo dto를 사용해 id를 제외한 객체를 반환해 준다.
+
 update, add같이 log를 확인하기 위해 필요한 동작은 Entity를 반환해 id값까지 확인이 가능하도록 처리함
+
+
+## API 명세
+### Endpoint 
+- GET/Todos
+    - 할 일 목록 조회(id), 모든 할 일 목록 조회
+- POST/Todo
+- PUT/Todo
+- Delete/Todo
